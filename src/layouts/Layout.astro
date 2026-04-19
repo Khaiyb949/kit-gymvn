@@ -1,0 +1,114 @@
+﻿---
+import '../styles/global.css';
+import NavBar from '../components/NavBar.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+	title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang="vi">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="generator" content={Astro.generator} />
+		<title>{title} | Kit Gymvn</title>
+<meta name="description" content="Kit Gymvn - Khởi tạo nền tảng thể chất vững chắc cho tương lai. Chuyên đào tạo Kickboxing, Tăng chiều cao và Thể chất cho trẻ em." />
+<meta name="keywords" content="gym trẻ em, kickboxing trẻ em, tăng chiều cao, thể chất trẻ em, kit gymvn" />
+<meta property="og:title" content="Kit Gymvn - The Kinetic Anchor" />
+<meta property="og:description" content="Hệ thống tập luyện chuyên nghiệp được thiết kế riêng cho thế hệ trẻ." />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="/favicon.svg" />
+		<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap" rel="stylesheet" />
+		<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+	</head>
+	<body class="bg-background text-on-surface font-body selection:bg-secondary-container selection:text-on-secondary-container">
+		<NavBar />
+		<main>
+			<slot />
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<style is:global>
+	:root {
+		--on-tertiary-fixed: #374155;
+		--primary: #9c3f00;
+		--on-tertiary-fixed-variant: #535e72;
+		--surface-tint: #9c3f00;
+		--surface-container-lowest: #ffffff;
+		--error-container: #f95630;
+		--on-surface-variant: #7f512e;
+		--on-primary-container: #401500;
+		--surface-container-low: #ffede4;
+		--surface-dim: #ffc9a6;
+		--on-secondary-fixed-variant: #426500;
+		--on-error: #ffefec;
+		--tertiary-fixed: #dae6fe;
+		--error: #b02500;
+		--surface-bright: #fff4ef;
+		--on-secondary-container: #3b5b00;
+		--outline-variant: #dba078;
+		--secondary-fixed-dim: #a5e837;
+		--on-tertiary-container: #495468;
+		--error-dim: #b92902;
+		--primary-dim: #893600;
+		--primary-fixed: #ff7a2f;
+		--on-surface: #4a2506;
+		--surface: #fff4ef;
+		--tertiary-fixed-dim: #ccd7ef;
+		--secondary: #426500;
+		--on-background: #4a2506;
+		--on-primary: #fff0ea;
+		--surface-container-high: #ffdcc6;
+		--tertiary-container: #dae6fe;
+		--secondary-container: #b2f746;
+		--on-error-container: #520c00;
+		--tertiary: #515c70;
+		--inverse-primary: #fe6b00;
+		--surface-container: #ffe3d2;
+		--surface-container-highest: #ffd4b9;
+		--secondary-fixed: #b2f746;
+		--outline: #9e6b47;
+		--primary-fixed-dim: #f66700;
+		--secondary-dim: #395800;
+		--background: #fff4ef;
+		--on-secondary: #dbffa3;
+		--on-tertiary: #eff2ff;
+		--inverse-surface: #1c0900;
+		--inverse-on-surface: #c99169;
+		--on-primary-fixed: #000000;
+		--on-secondary-fixed: #2d4700;
+		--on-primary-fixed-variant: #4f1c00;
+		--surface-variant: #ffd4b9;
+		--primary-container: #ff7a2f;
+		--tertiary-dim: #455064;
+	}
+
+	body {
+		font-family: 'Lexend', sans-serif;
+	}
+
+	.material-symbols-outlined {
+		font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+		display: inline-block;
+		vertical-align: middle;
+	}
+
+	.kinetic-gradient {
+		background: linear-gradient(45deg, #9c3f00, #ff7a2f);
+	}
+
+	.glass-nav {
+		backdrop-filter: blur(24px);
+		-webkit-backdrop-filter: blur(24px);
+	}
+</style>
+
+

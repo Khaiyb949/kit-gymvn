@@ -1,0 +1,41 @@
+﻿---
+const currentPath = Astro.url.pathname;
+
+const navLinks = [
+  { href: "/", label: "Trang chủ" },
+  { href: "/chuong-trinh", label: "Chương trình" },
+  { href: "/lich-tap", label: "Lịch tập" },
+  { href: "/lien-he", label: "Liên hệ" }
+];
+
+function isActive(path: string) {
+  if (path === "/" && currentPath === "/") return true;
+  if (path !== "/" && currentPath.replace(/\/$/, "") === path) return true;
+  return false;
+}
+---
+<nav class="fixed top-0 w-full z-50 bg-orange-50/60 backdrop-blur-md transition-all duration-300 glass-nav border-b border-orange-900/5">
+    <div class="flex justify-between items-center h-20 px-8 max-w-7xl mx-auto">
+        <a href="/" class="text-2xl font-black text-orange-900 dark:text-orange-400 uppercase italic tracking-tighter">
+            Kit gymvn
+        </a>
+        <div class="hidden md:flex space-x-10 font-lexend text-body-lg tracking-tight">
+            {navLinks.map(link => (
+              <a 
+                href={link.href}
+                class:list={[
+                  "transition-all duration-300 pb-1",
+                  isActive(link.href) 
+                    ? "text-orange-900 dark:text-orange-300 font-black border-b-2 border-orange-900 dark:border-orange-300 scale-105" 
+                    : "text-orange-800/70 dark:text-slate-400 font-medium hover:text-green-500"
+                ]}
+              >
+                {link.label}
+              </a>
+            ))}
+        </div>
+        <button class="kinetic-gradient text-white px-8 py-3 rounded-xl font-bold hover:scale-105 transition-all duration-300 shadow-lg">
+            Tham gia ngay
+        </button>
+    </div>
+</nav>
